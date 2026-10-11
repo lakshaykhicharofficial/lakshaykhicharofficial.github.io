@@ -239,7 +239,6 @@
   .posts-empty { color: var(--muted); font-style: italic; }
   .posts li { border-top: 1px solid var(--line); padding: 1.75rem 0; }
   .posts li:last-child { border-bottom: 1px solid var(--line); }
-  .post-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; }
   .post-head h3 {
     margin: 0;
     font-family: var(--serif);
@@ -247,8 +246,8 @@
     font-size: 1.85rem;
     line-height: 1.2;
   }
-  .post-head time { color: var(--muted); font-size: 0.9rem; }
-  .posts p { margin: 0.4rem 0 0; color: var(--muted); max-width: 56ch; }
+  .post-head time { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+  .posts p { margin: 0.6rem 0 0; color: var(--muted); max-width: none; }
   .see-all { display: inline-block; margin-top: 1.5rem; font-size: 0.95rem; color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 
   /* Photography */
@@ -596,6 +595,16 @@
     });
   }
 
+  // Trim an excerpt to at most n characters, cutting at a word boundary and adding an ellipsis.
+  function clipExcerpt(text, n) {
+    var s = (text || "").replace(/\s+/g, " ").trim();
+    if (s.length <= n) return s;
+    var cut = s.slice(0, n);
+    var sp = cut.lastIndexOf(" ");
+    if (sp > n * 0.6) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,;:.\-\u2013\u2014]+$/, "") + "\u2026";
+  }
+
   // ---- Writing: loads content/posts.json, written by the Decap CMS admin panel at /admin ----
   // Only entries with status "published" are shown; "draft" entries stay hidden until published.
   // The homepage shows just the latest 4; writing.html lists every published post.
@@ -614,7 +623,7 @@
       var a = li.querySelector("h3 a");
       a.textContent = p.title || "";
       a.href = "post.html?slug=" + encodeURIComponent(p.slug);
-      li.querySelector("p").textContent = p.excerpt || "";
+      li.querySelector("p").textContent = clipExcerpt(p.excerpt, 200);
       list.appendChild(li);
     });
   }).catch(function () { /* content/posts.json not reachable yet (e.g. inside this preview); placeholder stays */ });
