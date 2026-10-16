@@ -636,10 +636,9 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   })();
 
-  // ---- Contact form: sends the message to the inbox below via FormSubmit (no server needed) ----
-  // First-time setup: submit one test message, then click the confirmation link FormSubmit emails you.
-  (function () {
-    var CONTACT_EMAIL = "contactlakshaykhichar@gmail.com";
+  // ---- Contact form: sends the message to your inbox via FormSubmit (no server needed) ----
+    (function () {
+    var FORM_ID = "07bb3472b1d47f79151b684bb1e36ddd"; // FormSubmit private alias for the inbox (keeps the email address out of the page)
     var form = document.getElementById("contact-form");
     if (!form) return;
     var btn = document.getElementById("cf-send");
@@ -659,7 +658,7 @@
 
       btn.disabled = true;
       say("Sending…");
-      fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+      fetch("https://formsubmit.co/ajax/" + FORM_ID, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
@@ -681,7 +680,7 @@
           }
         })
         .catch(function () {
-          say("Sorry, that didn't go through. Please try again, or email " + CONTACT_EMAIL + " directly.", "err");
+          say("Sorry, that didn't go through. Please try again in a moment, or book a time using the button above.", "err");
         })
         .then(function () { btn.disabled = false; });
     });
