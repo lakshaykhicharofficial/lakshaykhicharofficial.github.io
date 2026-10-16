@@ -75,12 +75,21 @@
   .back-link:hover { color: var(--ink); text-decoration: underline; }
 
   .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; padding-bottom: 5rem; }
-  .post-card { display: flex; flex-direction: column; aspect-ratio: 1 / 1; padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); }
+  /* Every card is exactly the same size (4:5). Long titles and excerpts are trimmed with "…" so nothing stretches a card. */
+  .post-card { display: flex; flex-direction: column; aspect-ratio: 4 / 5; overflow: hidden; padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); }
   .post-card:hover { border-color: var(--ink); }
-  .post-card time { color: var(--muted); font-size: 0.85rem; }
-  .post-card h3 { margin: 0.6rem 0 0.75rem; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
-  .post-card p { margin: 0; color: var(--muted); font-size: 0.95rem; overflow: hidden; }
-  .post-card .read-more { margin-top: auto; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 0.25em; }
+  .post-card time { color: var(--muted); font-size: 0.85rem; line-height: 1.5; flex: none; }
+  .post-card h3 {
+    margin: 0.6rem 0 0.75rem; flex: none;
+    font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .post-card p {
+    margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+  }
+  .post-card .read-more { margin-top: auto; flex: none; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 0.25em; }
   .posts-empty { color: var(--muted); font-style: italic; }
 
   footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
